@@ -1,0 +1,22 @@
+name: MyFirstWorkflow
+on: push
+jobs:
+    job-1:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Step 1
+              run: echo "Hello, World!"
+            - name: Step 2
+              run: echo "This is my first workflow."
+            - name: Step 3
+              run: echo "Workflow completed successfully."
+    job-2:
+        runs-on: ubuntu-latest
+        needs: job-1
+        steps:
+            - name: Step 1
+              run: echo "This is job 2."
+            - name: Step 2
+              run: echo "Job 2 completed successfully."
+            - name: Step 3
+              run: echo "All jobs (1 and 2 ) completed successfully."
