@@ -1,4 +1,4 @@
-name: 02 - Understanding CI Events
+name: 02_Understanding_CI_Events
 on:
     workflow_dispatch:
     push:

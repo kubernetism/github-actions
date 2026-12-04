@@ -1,4 +1,4 @@
-name: 01_CI_Context
+name: 01_ci_context
 on : push
 jobs:
     event-info-job:

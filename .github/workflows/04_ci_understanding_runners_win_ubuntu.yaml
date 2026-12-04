@@ -1,4 +1,4 @@
-name: 03 - Understanding Runners (Windows + Ubuntu-Linux)
+name: 04_ci_understanding_runners_win_ubuntu
 on: push
 jobs:
     ubuntu-runner-job:

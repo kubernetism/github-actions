@@ -1,4 +1,4 @@
-name: 03 - Understanding Runners
+name: 03_ci_understanding_runners
 on: push
 jobs:
     runner-info-job:

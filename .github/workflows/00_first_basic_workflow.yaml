@@ -1,4 +1,4 @@
-name: MyFirstWorkflow
+name: 00_first_basic_workflow
 on: push
 jobs:
     job-1:
