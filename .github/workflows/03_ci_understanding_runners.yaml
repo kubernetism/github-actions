@@ -1,0 +1,12 @@
+name: 03 - Understanding Runners
+on: push
+jobs:
+    runner-info-job:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Print Runners Details
+            run: |
+             echo "__Workflow is executing on a Github-hosted runner.__"
+             echo "__Runner Name :: $RUNNER_NAME __"
+             echo "__Runner OS :: $RUNNER_OS __"
+             echo "__Runner Architecture: $RUNNER_ARCH __"

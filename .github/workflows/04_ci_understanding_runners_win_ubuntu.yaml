@@ -1,0 +1,22 @@
+name: 03 - Understanding Runners (Windows + Ubuntu-Linux)
+on: push
+jobs:
+    ubuntu-runner-job:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Print Runners Details
+            run: |
+             echo "__Workflow is executing on a Github-hosted runner.__"
+             echo "__Runner Name :: $RUNNER_NAME __"
+             echo "__Runner OS :: $RUNNER_OS __"
+             echo "__Runner Architecture: $RUNNER_ARCH __"
+    windows-runner-job:
+        runs-on: windows-latest
+        steps:
+          - name: Print Windows Runners Details
+            shell: bash
+            run: |
+             echo "__Workflow is executing on a Github-hosted runner.__"
+             echo "__Runner Name :: $RUNNER_NAME __"
+             echo "__Runner OS :: $RUNNER_OS __"
+             echo "__Runner Architecture: $RUNNER_ARCH __"
