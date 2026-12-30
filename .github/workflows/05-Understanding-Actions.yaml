@@ -1,0 +1,11 @@
+name: Understanding Actions
+on: push
+jobs:
+    job-1:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Step 1
+              uses: actions/checkout@v3
+              
+            - name: Print Message
+              run: echo "Hello, World!"
