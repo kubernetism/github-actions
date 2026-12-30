@@ -1,4 +1,4 @@
-name: Understanding Actions
+name: 05-Understanding Actions
 on: push
 jobs:
     job-1:
@@ -6,6 +6,6 @@ jobs:
         steps:
             - name: Step 1
               uses: actions/checkout@v3
-              
+
             - name: Print Message
               run: echo "Hello, World!"
