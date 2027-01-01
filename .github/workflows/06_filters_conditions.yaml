@@ -1,0 +1,20 @@
+name: 06_Filters_conditions
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/06_filters_conditions.yaml'
+      - 'filters_conditions/**'
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  job-1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Print Message
+        run: echo "Hello, World!"
