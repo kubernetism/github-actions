@@ -23,7 +23,65 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: '3.11'
-      - name: Run Tests
+      - name: Run Tests in Main.py in ${BRANCH_NAME}/code
         run: |
           python code/main.py
-          cat code/output.txt
+      - name: Upload output.txt as artifact
+        run: |
+          cat output.txt
+  building-image-for-dev:
+    runs-on: ubuntu-latest
+    needs: runing-tests
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Build Docker Image
+        run: |
+          echo "Building Docker image for branch: ${BRANCH_NAME}"
+  building-image-for-prod:
+    runs-on: ubuntu-latest
+    needs: runing-tests
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Build Docker Image
+        run: |
+          echo "Building Docker image for branch: ${BRANCH_NAME}"
+  tesing-image-for-dev:
+    runs-on: ubuntu-latest
+    needs: building-image-for-dev
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Test Docker Image for Dev
+        run: |
+          echo "Testing Docker image for branch: ${BRANCH_NAME}"
+  tesing-image-for-prod:
+    runs-on: ubuntu-latest
+    needs: building-image-for-prod
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Test Docker Image for Prod
+        run: |
+          echo "Testing Docker image for branch: ${BRANCH_NAME}"
+  pushing-image-for-dev:
+    runs-on: ubuntu-latest
+    needs: tesing-image-for-dev
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Deploy Docker Image for Dev
+        run: |
+          echo "Deploying Docker image for branch: ${BRANCH_NAME}"
+  pushing-image-for-prod:
+    runs-on: ubuntu-latest
+    needs: tesing-image-for-prod
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Deploy Docker Image for Prod
+        run: |
+          echo "Deploying Docker image for branch: ${BRANCH_NAME}"
+env:
+  BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
