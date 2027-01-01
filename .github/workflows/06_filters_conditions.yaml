@@ -1,0 +1,22 @@
+name: 06_Filters_conditions
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/*
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  checkout-for-latest-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+  runing-tests:
+    runs-on: ubuntu-latest
+    needs: checkout-for-latest-code
+    steps:
+      - name: Run Tests
+        run: |
+          python code/main.py
